@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Κατάσταση Αιτήματος</title>
+
+<style>
+body {
+    font-family: 'Manrope', sans-serif;
+    background: #111;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+.status-card {
+    background: #1a1a1a;
+    max-width: 760px;
+    margin: 48px auto;
+    padding: 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 18px;
+}
+
+.status-badge.submitted {
+    background: rgba(92, 211, 92, 0.15);
+    color: #7ee57e;
+    border: 1px solid rgba(92, 211, 92, 0.35);
+}
+
+.status-badge.confirmed {
+    background: rgba(58, 102, 192, 0.16);
+    color: #8fb4ff;
+    border: 1px solid rgba(58, 102, 192, 0.35);
+}
+
+.status-badge.delivered {
+    background: rgba(163, 117, 255, 0.16);
+    color: #c8a8ff;
+    border: 1px solid rgba(163, 117, 255, 0.35);
+}
+
+.status-badge.unknown {
+    background: rgba(231, 76, 60, 0.16);
+    color: #ff8f84;
+    border: 1px solid rgba(231, 76, 60, 0.35);
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.lead {
+    color: #d7d7d7;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.note-box {
+    margin-top: 24px;
+    background: #161616;
+    border-left: 4px solid #3a66c0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+.footer-help {
+    margin-top: 24px;
+    color: #9d9d9d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .status-card {
+        margin: 24px 16px;
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="status-card">
+    <div id="badge" class="status-badge unknown">ΚΑΤΑΣΤΑΣΗ</div>
+    <h1 id="title">Κατάσταση αιτήματος</h1>
+    <p id="lead" class="lead"></p>
+
+    <div id="noteBox" class="note-box"></div>
+
+    <div class="footer-help">
+        Για οποιαδήποτε διευκρίνιση μπορείτε να επικοινωνήσετε με την ομάδα εξυπηρέτησης.
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const status = params.get("status") || "Unknown";
+const businessMessage = params.get("message") || "";
+const statusCode = params.get("statusCode") || "";
+
+const badgeEl = document.getElementById("badge");
+const titleEl = document.getElementById("title");
+const leadEl = document.getElementById("lead");
+const noteBoxEl = document.getElementById("noteBox");
+
+let badgeClass = "unknown";
+let badgeText = "ΜΗ ΔΙΑΘΕΣΙΜΟ";
+let titleText = "Το αίτημα δεν είναι διαθέσιμο";
+let leadText = businessMessage || "Δεν ήταν δυνατή η ανάκτηση έγκυρης κατάστασης για το συγκεκριμένο αίτημα.";
+let noteText = "Παρακαλούμε ελέγξτε το link ή επικοινωνήστε με την εξυπηρέτηση για περαιτέρω έλεγχο.";
+
+switch (status) {
+    case "Submitted":
+        badgeClass = "submitted";
+        badgeText = "ΚΑΤΑΧΩΡΗΜΕΝΟ";
+        titleText = "Το αίτημά σας έχει καταχωρηθεί επιτυχώς";
+        leadText = businessMessage || "Η δήλωση παράδοσης καταχωρήθηκε με επιτυχία.";
+        noteText = "Το αίτημα έχει παραληφθεί από το σύστημα και βρίσκεται σε επεξεργασία. Δεν είναι δυνατή νέα τροποποίηση μέσω του ίδιου συνδέσμου.";
+        break;
+
+    case "Confirmed":
+        badgeClass = "confirmed";
+        badgeText = "ΕΠΙΒΕΒΑΙΩΜΕΝΟ";
+        titleText = "Το ραντεβού έχει ήδη επιβεβαιωθεί";
+        leadText = businessMessage || "Η παράδοση έχει ήδη επιβεβαιωθεί.";
+        noteText = "Το αίτημα έχει προχωρήσει σε επόμενο στάδιο και δεν είναι πλέον διαθέσιμο για τροποποίηση από αυτό το link.";
+        break;
+
+    case "Delivered":
+        badgeClass = "delivered";
+        badgeText = "ΟΛΟΚΛΗΡΩΜΕΝΟ";
+        titleText = "Η παράδοση της αποστολής έχει ολοκληρωθεί";
+        leadText = businessMessage || "Η αποστολή έχει ήδη παραδοθεί.";
+        noteText = "Η διαδικασία έχει ολοκληρωθεί και δεν είναι δυνατή περαιτέρω ενέργεια μέσα από αυτή τη σελίδα.";
+        break;
+
+    default:
+        badgeClass = "unknown";
+        badgeText = "ΜΗ ΔΙΑΘΕΣΙΜΟ";
+        titleText = "Το αίτημα δεν είναι διαθέσιμο";
+        leadText = businessMessage || "Δεν βρέθηκε έγκυρη κατάσταση για το συγκεκριμένο link.";
+        noteText = "Το link ενδέχεται να μην είναι πλέον έγκυρο ή το αίτημα να μην είναι διαθέσιμο για επεξεργασία.";
+        break;
+}
+
+badgeEl.className = `status-badge ${badgeClass}`;
+badgeEl.textContent = badgeText;
+titleEl.textContent = titleText;
+leadEl.textContent = leadText;
+noteBoxEl.textContent = noteText;
+</script>
+
+</body>
+</html>

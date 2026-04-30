@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Σφάλμα αιτήματος</title>
+
+<style>
+body {
+    font-family: 'Manrope', sans-serif;
+    background: #111;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+.status-card {
+    background: #1a1a1a;
+    max-width: 760px;
+    margin: 48px auto;
+    padding: 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 18px;
+}
+
+.status-badge.error {
+    background: rgba(231, 76, 60, 0.16);
+    color: #ff8f84;
+    border: 1px solid rgba(231, 76, 60, 0.35);
+}
+
+.status-badge.warning {
+    background: rgba(241, 196, 15, 0.15);
+    color: #ffd166;
+    border: 1px solid rgba(241, 196, 15, 0.35);
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.lead {
+    color: #d7d7d7;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.note-box {
+    margin-top: 24px;
+    background: #161616;
+    border-left: 4px solid #c0392b;
+    border-radius: 10px;
+    padding: 16px 18px;
+    color: #cfcfcf;
+}
+
+.footer-help {
+    margin-top: 24px;
+    color: #9d9d9d;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="status-card">
+    <div id="badge" class="status-badge error">ΣΦΑΛΜΑ</div>
+    <h1 id="title"></h1>
+    <p id="lead" class="lead"></p>
+
+    <div id="noteBox" class="note-box"></div>
+
+    <div class="footer-help">
+        Για οποιαδήποτε διευκρίνιση μπορείτε να επικοινωνήσετε με την ομάδα εξυπηρέτησης.
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type");
+
+const badgeEl = document.getElementById("badge");
+const titleEl = document.getElementById("title");
+const leadEl = document.getElementById("lead");
+const noteBoxEl = document.getElementById("noteBox");
+
+let badgeClass = "error";
+let badgeText = "ΣΦΑΛΜΑ";
+let titleText = "";
+let leadText = "";
+let noteText = "";
+
+switch (type) {
+
+    case "not_found":
+        badgeClass = "error";
+        badgeText = "ΜΗ ΔΙΑΘΕΣΙΜΟ";
+        titleText = "Το αίτημα δεν βρέθηκε";
+        leadText = "Δεν εντοπίστηκε αίτημα για τον συγκεκριμένο σύνδεσμο.";
+        noteText = "Ο σύνδεσμος ενδέχεται να είναι λανθασμένος, μη έγκυρος ή να έχει λήξει. Παρακαλούμε επικοινωνήστε με την εξυπηρέτηση.";
+        break;
+
+    case "bad_request":
+        badgeClass = "warning";
+        badgeText = "ΜΗ ΕΓΚΥΡΟ ΑΙΤΗΜΑ";
+        titleText = "Μη έγκυρο αίτημα";
+        leadText = "Ο σύνδεσμος που χρησιμοποιήθηκε δεν είναι έγκυρος.";
+        noteText = "Παρακαλούμε ελέγξτε τον σύνδεσμο ή ζητήστε νέο από την ομάδα εξυπηρέτησης.";
+        break;
+
+    default:
+        badgeClass = "error";
+        badgeText = "ΣΦΑΛΜΑ";
+        titleText = "Παρουσιάστηκε σφάλμα";
+        leadText = "Δεν ήταν δυνατή η επεξεργασία του αιτήματος.";
+        noteText = "Παρακαλούμε προσπαθήστε ξανά αργότερα ή επικοινωνήστε με την εξυπηρέτηση.";
+        break;
+}
+
+badgeEl.className = `status-badge ${badgeClass}`;
+badgeEl.textContent = badgeText;
+titleEl.textContent = titleText;
+leadEl.textContent = leadText;
+noteBoxEl.textContent = noteText;
+</script>
+
+</body>
+</html>
