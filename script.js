@@ -265,12 +265,19 @@ const dateBar = document.getElementById("dateClickArea");
 const deliveryDate = document.getElementById("deliveryDate");
 const deliveryDateDisplay = document.getElementById("deliveryDateDisplay");
 
-dateBar.addEventListener("click", () => {
+function openDatePicker() {
+    if (!deliveryDate) return;
+
     if (typeof deliveryDate.showPicker === "function") {
         deliveryDate.showPicker();
     } else {
         deliveryDate.focus();
+        deliveryDate.click();
     }
+}
+
+dateBar.addEventListener("click", () => {
+    openDatePicker();
 });
 
 deliveryDate.addEventListener("change", () => {
@@ -290,7 +297,7 @@ deliveryDate.addEventListener("change", () => {
 });
 
 deliveryDateDisplay.addEventListener("click", () => {
-    deliveryDate.showPicker();
+    openDatePicker();
 });
 
 
